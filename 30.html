@@ -1,0 +1,29 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mon premier texte</title><link rel="icon" href="fanak.png"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#fff;color:#14213d;font-family:Nunito,"Avenir Next Rounded","Avenir Next",system-ui,sans-serif;text-align:center}
+main{max-width:460px;margin:0 auto;padding:20px 16px 40px}.ar{font-family:"Geeza Pro","Noto Naskh Arabic","Traditional Arabic",serif}
+header{background:#8a6400;color:#fff;border-radius:20px;padding:14px 18px;font-weight:800;font-size:1.25rem}
+header small{display:block;font-weight:600;font-size:.95rem}
+.l{font-size:3.4rem;padding-top:22px;line-height:1.7;color:#8a6400;margin:4px 0}
+img{height:150px;display:block;margin:0 auto 18px}
+button{font:inherit;font-weight:800;border:0;cursor:pointer;border-radius:999px}
+#p{background:#8a6400;color:#fff;font-size:1.6rem;padding:20px 24px;width:100%;min-height:76px}
+#r{background:#fff;color:#8a6400;font-size:1.1rem;margin-top:12px;padding:12px 24px;min-height:48px;border:2px solid #8a6400}
+button:focus-visible{outline:4px solid #14213d;outline-offset:3px}
+.b{height:12px;border-radius:9px;background:#e6e9ee;margin:20px 0 4px;overflow:hidden}.b i{display:block;height:100%;width:0;background:#8a6400}
+#m{min-height:1.6em;font-weight:700}</style></head><body><main>
+<header>Mon premier texte<small>Page 138 du livre</small></header>
+<div class="l ar" lang="ar" dir="rtl">اِقْرَأْ</div>
+<img src="fanak.png" alt="Fanak le fennec">
+<button id="p">Écouter</button>
+<div class="b"><i id="i"></i></div><p id="m" role="status"></p>
+<button id="r">Recommencer</button>
+<audio id="a" src="audio-30.mp3" preload="metadata"></audio>
+</main><script>
+var a=document.getElementById('a'),p=document.getElementById('p'),m=document.getElementById('m');
+function no(){m.textContent="Cet audio arrive bientôt !"}
+function go(){m.textContent='';var q=a.play();if(q)q.catch(function(e){if(e.name!='AbortError')no()})}
+p.onclick=function(){a.paused?go():a.pause()};
+document.getElementById('r').onclick=function(){a.currentTime=0;go()};
+a.onplay=function(){p.textContent='Pause'};a.onpause=function(){p.textContent='Écouter'};
+a.onended=function(){p.textContent='Écouter encore';m.textContent='Bravo !'};a.onerror=no;
+a.ontimeupdate=function(){document.getElementById('i').style.width=(a.duration?a.currentTime/a.duration*100:0)+'%'};
+</script></body></html>
